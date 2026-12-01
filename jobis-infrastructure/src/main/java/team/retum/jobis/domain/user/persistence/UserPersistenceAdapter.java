@@ -14,6 +14,7 @@ import team.retum.jobis.domain.user.persistence.repository.UserJpaRepository;
 import team.retum.jobis.domain.user.spi.UserPort;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Repository
@@ -72,10 +73,9 @@ public class UserPersistenceAdapter implements UserPort {
     }
 
     @Override
-    public User getUserIdByDeviceToken(String deviceToken) {
+    public Optional<User> getUserIdByDeviceToken(String deviceToken) {
         return userJpaRepository.findByToken(deviceToken)
-            .map(userMapper::toDomain)
-            .orElseThrow(() -> UserNotFoundException.EXCEPTION);
+            .map(userMapper::toDomain);
     }
 
     @Override

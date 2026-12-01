@@ -35,7 +35,10 @@ public class WinterInternEventHandler {
         List<String> deviceTokens = queryUserPort.getDeviceTokenByTopic(Topic.WINTER_INTERN);
 
         deviceTokens.forEach(deviceToken -> {
-            User user = queryUserPort.getUserIdByDeviceToken(deviceToken);
+            User user = queryUserPort.getUserIdByDeviceToken(deviceToken).orElse(null);
+            if (user == null) {
+                return;
+            }
 
             if (event.getWinterIntern().isWinterInterned()) {
                 Notification notification = Notification.builder()
@@ -66,7 +69,10 @@ public class WinterInternEventHandler {
         String companyName = company.getName();
 
         for (String deviceToken : deviceTokens) {
-            User user = queryUserPort.getUserIdByDeviceToken(deviceToken);
+            User user = queryUserPort.getUserIdByDeviceToken(deviceToken).orElse(null);
+            if (user == null) {
+                continue;
+            }
 
             Notification notification = Notification.builder()
                 .title(companyName + " 겨울 인턴십 모집 공고 ⛄️")
