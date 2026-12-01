@@ -53,11 +53,12 @@ spring:
 
   rabbitmq:
     host: ${RABBITMQ_HOST:d}
-    port: 5671
+    port: ${RABBITMQ_PORT:5671}
     username: ${RABBITMQ_USERNAME:guest}
     password: ${RABBITMQ_PASSWORD:guest}
+    virtual-host: ${RABBITMQ_VIRTUAL_HOST:/}
     ssl:
-      enabled: true
+      enabled: ${RABBITMQ_SSL_ENABLED:true}
 
 management:
   endpoint:

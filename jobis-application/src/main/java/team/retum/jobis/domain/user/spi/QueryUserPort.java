@@ -4,6 +4,7 @@ import team.retum.jobis.domain.notification.model.Topic;
 import team.retum.jobis.domain.user.model.User;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface QueryUserPort {
 
@@ -19,7 +20,7 @@ public interface QueryUserPort {
 
     List<String> getDeviceTokenByTopic(Topic topic);
 
-    User getUserIdByDeviceToken(String deviceToken);
+    Optional<User> getUserIdByDeviceToken(String deviceToken);
 
     List<User> getAllByDeviceTokenExists();
 }

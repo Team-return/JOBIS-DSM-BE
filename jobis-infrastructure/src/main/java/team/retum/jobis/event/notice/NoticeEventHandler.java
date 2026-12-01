@@ -31,7 +31,10 @@ public class NoticeEventHandler {
         List<String> deviceTokens = queryUserPort.getDeviceTokenByTopic(Topic.NOTICE);
 
         deviceTokens.forEach(deviceToken -> {
-            User user = queryUserPort.getUserIdByDeviceToken(deviceToken);
+            User user = queryUserPort.getUserIdByDeviceToken(deviceToken).orElse(null);
+            if (user == null) {
+                return;
+            }
 
             Notification notification = Notification.builder()
                 .title(event.getNotice().getTitle())
@@ -55,7 +58,10 @@ public class NoticeEventHandler {
         List<String> deviceTokens = queryUserPort.getDeviceTokenByTopic(Topic.NOTICE);
 
         deviceTokens.forEach(deviceToken -> {
-            User user = queryUserPort.getUserIdByDeviceToken(deviceToken);
+            User user = queryUserPort.getUserIdByDeviceToken(deviceToken).orElse(null);
+            if (user == null) {
+                return;
+            }
 
             Notification notification = Notification.builder()
                 .title("[공지사항 수정] " + event.getNotice().getTitle())
