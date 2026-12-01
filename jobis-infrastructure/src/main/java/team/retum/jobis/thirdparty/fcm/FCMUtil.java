@@ -3,6 +3,7 @@ package team.retum.jobis.thirdparty.fcm;
 import com.google.firebase.messaging.AndroidConfig;
 import com.google.firebase.messaging.ApnsConfig;
 import com.google.firebase.messaging.Aps;
+import com.google.firebase.messaging.BatchResponse;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.firebase.messaging.FirebaseMessagingException;
 import com.google.firebase.messaging.Message;
@@ -80,7 +81,12 @@ public class FCMUtil {
                 .setApnsConfig(buildApnsConfig(notification))
                 .build();
 
-            FirebaseMessaging.getInstance().sendEachForMulticast(message);
+            BatchResponse response = FirebaseMessaging.getInstance().sendEachForMulticast(message);
+            response.getResponses().stream()
+                .filter(sendResponse -> !sendResponse.isSuccessful())
+                .forEach(sendResponse -> log.warn("Failed to send FCM message [topic={}, detailId={}]: {}",
+                    notification.getTopic(), notification.getDetailId(),
+                    sendResponse.getException().getMessagingErrorCode()));
         } catch (FirebaseMessagingException e) {
             throw FailedSendingMessagesException.EXCEPTION;
         }
